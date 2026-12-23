@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    * { box-sizing: border-box; } body { font: 16px Arial, sans-serif; background: #e9f5f6; color: #18383c; display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 15px; }
+    main { background: white; width: min(100%, 480px); padding: 32px; border-radius: 18px; box-shadow: 0 10px 30px #07373b25; }
+    label { display: block; margin: 13px 0 8px; font-weight: bold; } input { width: 100%; padding: 12px; font: inherit; border: 1px solid #7c9da0; border-radius: 8px; }
+    .buttons { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 22px; } button { padding: 14px; background: #126d72; color: white; border: 0; border-radius: 8px; cursor: pointer; font: inherit; }
+    button:hover { background: #0e5054; } #result { padding: 16px; background: #e5f5f3; border-radius: 8px; min-height: 52px; font-weight: bold; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Simple Calculator</h1>
+    <label for="first">First Number</label><input id="first" type="number" step="any" placeholder="Enter first number">
+    <label for="second">Second Number</label><input id="second" type="number" step="any" placeholder="Enter second number">
+    <div class="buttons">
+      <button type="button" id="add">Addition (+)</button>
+      <button type="button" id="subtract">Subtraction (-)</button>
+      <button type="button" id="multiply">Multiplication (×)</button>
+      <button type="button" id="divide">Division (÷)</button>
+    </div>
+    <h2>Result</h2><p id="result" role="status" aria-live="polite">Enter two numbers and choose an operation.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
