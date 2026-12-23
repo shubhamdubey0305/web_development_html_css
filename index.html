@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Event Registration</title>
+  <style>
+    * { box-sizing: border-box; } body { font: 16px Arial, sans-serif; background: #eef2ff; margin: 0; padding: 28px 15px; color: #24314a; }
+    main { max-width: 550px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 35px #162b6020; }
+    h1 { color: #283b91; } label { display: block; margin: 15px 0 6px; font-weight: 600; }
+    input:not([type="checkbox"]), select { width: 100%; padding: 11px; border: 1px solid #9ba8c7; border-radius: 7px; font: inherit; }
+    .terms { display: flex; gap: 10px; align-items: center; margin: 18px 0; } .terms label { margin: 0; font-weight: normal; }
+    button { padding: 11px 20px; border: 0; border-radius: 7px; cursor: pointer; font-weight: 700; }
+    button[type="submit"] { background: #283b91; color: white; } button[type="reset"] { background: #dce2f2; color: #24314a; }
+    #message { color: #146b42; font-weight: bold; } 
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Campus Innovation Fest</h1>
+    <p>Join us for a day of creative ideas, technology demonstrations, and student competitions. Register for your favorite event category below.</p>
+    <form id="registrationForm">
+      <label for="participant">Participant Name *</label>
+      <input id="participant" name="participant" type="text" required minlength="2" autocomplete="name">
+      <label for="email">Email Address *</label>
+      <input id="email" name="email" type="email" required autocomplete="email">
+      <label for="phone">Phone Number *</label>
+      <input id="phone" name="phone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" title="Enter a 10-digit phone number" required autocomplete="tel">
+      <label for="dob">Date of Birth *</label>
+      <input id="dob" name="dob" type="date" required>
+      <label for="category">Event Category *</label>
+      <select id="category" name="category" required>
+        <option value="">Select a category</option>
+        <option value="coding">Coding Challenge</option>
+        <option value="quiz">Tech Quiz</option>
+        <option value="poster">Poster Design</option>
+      </select>
+      <div class="terms"><input type="checkbox" id="terms" required><label for="terms">I accept the event terms and conditions. *</label></div>
+      <button type="submit">Submit</button>
+      <button type="reset">Reset</button>
+      <p id="message" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+  <script>
+    const form = document.getElementById('registrationForm');
+    const message = document.getElementById('message');
+    document.getElementById('dob').max = new Date().toISOString().slice(0, 10);
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      message.textContent = 'Registration form validated successfully! This demo does not send or store details.';
+    });
+    form.addEventListener('reset', function() { message.textContent = ''; });
+  </script>
+</body>
+</html>
